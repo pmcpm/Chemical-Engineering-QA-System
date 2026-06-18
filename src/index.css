@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 简单的全局统一样式调整 */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc; /* slate-50 */
+}
+
+/* 兼容 Antd 和 Tailwind */
+.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 思维链节点样式和动画 */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.pulsing-dot {
+  position: relative;
+}
+.pulsing-dot::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+/* 文献溯源 Tabs：图标化、自适应、同一行等宽展示 */
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-nav-operations { display: none !important; }
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-nav-wrap { overflow: hidden !important; }
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-nav::before { display: none; }
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-nav-list {
+  display: flex;
+  width: 100%;
+}
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-tab {
+  flex: 1 1 0;
+  justify-content: center;
+  margin: 0 !important;
+  min-width: 0;
+  padding: 9px 2px !important;
+}
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-tab-btn {
+  width: 100%;
+  min-width: 0;
+}
+.evidence-tabs.evidence-tabs-icon-only .ant-tabs-content-holder { padding-top: 8px; }
+.evidence-tab-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.evidence-tab-icon {
+  flex: 0 0 auto;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+.evidence-tab-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.evidence-tab-count {
+  position: absolute;
+  top: -7px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  padding: 0 4px;
+  background: #0e90eb;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* P2 \u63d0\u793a\u8bcd\u6a21\u677f\u6df1\u8272\u80cc\u666f\uff0c\u9632\u6b62\u60ac\u505c/focus \u53d8\u767d\u4f7f\u5b57\u4f53\u770b\u4e0d\u6e05 */
+.prompt-template-textarea.ant-input,
+.prompt-template-textarea.ant-input:hover,
+.prompt-template-textarea.ant-input:focus,
+.prompt-template-textarea.ant-input-focused {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.4) !important;
+}
+.prompt-template-textarea.ant-input::placeholder { color: #64748b !important; }
