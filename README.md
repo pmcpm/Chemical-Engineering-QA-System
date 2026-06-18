@@ -147,41 +147,6 @@ python -m backend.etl.build_vector_index --target all
 ```bash
 python -m backend.etl.build_vector_index --target all --reset --reinit-store --small-linked-sources 100
 ```
-
-## 隐私与上传说明
-
-仓库不应提交：
-
-- `.env`、真实 API token、Neo4j 密码、MongoDB 连接串。
-- `backend/.qdrant/`、`backend/.bm25/`、`backend/.checkpoints/`。
-- `node_modules/`、`dist/`、`__pycache__/`。
-- 全量语料、PDF、视频、临时报告和包含本地绝对路径的中间文件。
-
-已提供 `.gitignore` 来排除这些内容。公开上传前建议再运行：
-
-```bash
-rg -n "token|TOKEN|password|PASSWORD|mongodb|Bearer|API_KEY|SECRET" .
-```
-
-## GitHub 上传
-
-如果这是第一次创建仓库：
-
-```bash
-git init
-git add .
-git commit -m "Initial public release"
-git branch -M main
-git remote add origin https://github.com/<your-name>/<your-repo>.git
-git push -u origin main
-```
-
-如果需要上传大体量真实语料，请使用 Git LFS，并确认语料授权和 LFS 配额：
-
-```bash
-git lfs install
-git lfs track "data/**/*.csv"
-git lfs track "data/**/*.jsonl"
 git add .gitattributes
 ```
 
