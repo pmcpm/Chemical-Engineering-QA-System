@@ -150,5 +150,3 @@ python -m backend.etl.build_vector_index --target all --reset --reinit-store --s
 ```
 git add .gitattributes
 ```
-
-默认推荐不上传全量语料，只上传源码、模拟数据和数据结构说明。
