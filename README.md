@@ -147,6 +147,7 @@ python -m backend.etl.build_vector_index --target all
 ```bash
 python -m backend.etl.build_vector_index --target all --reset --reinit-store --small-linked-sources 100
 ```
+```
 git add .gitattributes
 ```
 
